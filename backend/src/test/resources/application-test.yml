@@ -1,0 +1,35 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:chatbot_test;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    defer-datasource-initialization: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+
+  sql:
+    init:
+      mode: always
+
+app:
+  jwt:
+    secret: test-secret-key-for-jwt-token-generation-at-least-256-bits-long-enough-for-tests
+    access-expiration: 900000
+    refresh-expiration: 604800000
+  cloudflare:
+    api-key: test-api-key
+    url: https://restless-poetry-0bc8.hoangsonnguyen204.workers.dev/
+  cors:
+    allowed-origins: http://localhost:5173
+
+logging:
+  level:
+    root: WARN
+    com.duoclieu.chatbot: INFO

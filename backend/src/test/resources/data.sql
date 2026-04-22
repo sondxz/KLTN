@@ -1,0 +1,2 @@
+INSERT INTO roles (name, created_at) VALUES ('ROLE_USER', CURRENT_TIMESTAMP);
+INSERT INTO roles (name, created_at) VALUES ('ROLE_ADMIN', CURRENT_TIMESTAMP);

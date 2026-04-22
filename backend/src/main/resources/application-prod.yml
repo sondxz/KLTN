@@ -1,0 +1,60 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:postgres}:${DB_PORT:5432}/${DB_NAME:chatbot_herb}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 10
+
+  jpa:
+    hibernate:
+      # validate: kiểm tra schema phải khớp entities, KHÔNG tự sửa. Dùng Flyway/Liquibase để migrate.
+      ddl-auto: validate
+    show-sql: false
+
+  # OAuth2 Client Configuration
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID}
+            client-secret: ${GOOGLE_CLIENT_SECRET}
+            scope: email,profile
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+          github:
+            client-id: ${GITHUB_CLIENT_ID}
+            client-secret: ${GITHUB_CLIENT_SECRET}
+            scope: user:email,read:user
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+
+# JWT Configuration
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+    access-expiration: ${JWT_ACCESS_EXPIRATION:900000}
+    refresh-expiration: ${JWT_REFRESH_EXPIRATION:604800000}
+
+  # Cloudflare AI Configuration
+  cloudflare:
+    api-key: ${CLOUDFLARE_API_KEY:123456}
+    url: ${CLOUDFLARE_API_URL:https://restless-poetry-0bc8.hoangsonnguyen204.workers.dev/embed}
+
+  # Gemini AI Configuration
+  gemini:
+    api-key: ${GEMINI_API_KEY:}
+    model: ${GEMINI_MODEL:gemini-1.5-flash}
+    base-url: https://generativelanguage.googleapis.com/v1beta
+
+
+
+  # CORS
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:3000}
+
+logging:
+  level:
+    root: WARN
+    com.duoclieu.chatbot: INFO

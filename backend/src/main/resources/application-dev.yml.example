@@ -1,0 +1,52 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:chatbot_herbs}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:your_db_password_here}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+  # OAuth2 Client Configuration
+  # Sao chép file này thành application-dev.yml và điền thông tin thật
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID:your_google_client_id_here}
+            client-secret: ${GOOGLE_CLIENT_SECRET:your_google_client_secret_here}
+            scope: email,profile
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+          github:
+            client-id: ${GITHUB_CLIENT_ID:your_github_client_id_here}
+            client-secret: ${GITHUB_CLIENT_SECRET:your_github_client_secret_here}
+            scope: user:email,read:user
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+
+# JWT Configuration
+app:
+  jwt:
+    # Tạo chuỗi ngẫu nhiên mạnh >= 256 bits, ví dụ: openssl rand -base64 64
+    secret: ${JWT_SECRET:REPLACE_WITH_A_STRONG_RANDOM_SECRET_AT_LEAST_256_BITS}
+    access-expiration: ${JWT_ACCESS_EXPIRATION:900000}    # 15 phút
+    refresh-expiration: ${JWT_REFRESH_EXPIRATION:604800000} # 7 ngày
+
+  # Cloudflare AI Configuration
+  cloudflare:
+    api-key: ${CLOUDFLARE_API_KEY:your_cloudflare_api_key_here}
+    url: ${CLOUDFLARE_API_URL:https://your-worker.workers.dev/}
+
+  # CORS
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5173,http://localhost:3000}
+
+  # Admin account (mật khẩu mặc định, đổi ngay sau lần đăng nhập đầu)
+  admin:
+    default-password: ${ADMIN_DEFAULT_PASSWORD:admin123}

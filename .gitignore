@@ -1,0 +1,39 @@
+# Backend
+backend/target/
+backend/.mvn/
+backend/*.iml
+backend/.idea/
+# Exclude dev config that may contain real secrets (use application-dev.yml.example as template)
+backend/src/main/resources/application-dev.yml
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/.env
+frontend/.env.local
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+
+# Environment
+.env
+*.env.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Scratch & Backups
+scratch/
+*.bak
+*.backup
+*.tmp
